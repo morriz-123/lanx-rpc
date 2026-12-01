@@ -1,0 +1,8 @@
+# build output (publish the exe on the Releases page instead)
+dist/
+dist-next/
+*.exe
+*.pdb
+# test snapshots
+*-bench.txt
+out-*.png

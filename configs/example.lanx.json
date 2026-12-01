@@ -1,0 +1,18 @@
+{
+  "lanx": 1,
+  "name": "Example: late night coding",
+  "presence": {
+    "applicationId": "",
+    "type": "playing",
+    "details": "Building something cool",
+    "state": "Do not disturb",
+    "largeImage": "",
+    "largeText": "",
+    "smallImage": "",
+    "smallText": "",
+    "timer": true,
+    "buttons": [
+      { "label": "Lanx RPC", "url": "https://github.com" }
+    ]
+  }
+}

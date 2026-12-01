@@ -1,0 +1,29 @@
+lanx rpc source license
+copyright (c) 2026 the lanx rpc authors. all rights reserved.
+
+the source code of lanx rpc is published so people can see exactly what it does.
+it is source available, not open source.
+
+you may:
+- read and review the source code
+- build it on your own computer to check it matches the official release, and use that build yourself
+- link to this repository and talk about it
+
+you may not, without written permission from the authors:
+- modify the code, or publish, share or distribute modified versions
+- copy the code (or large parts of it) into other projects
+- redistribute, sell, rent or sublicense lanx rpc or its source code, changed or not
+- remove or change this license or any copyright notices
+- pass off a build as the official lanx rpc
+
+official builds are only the ones on the releases page of this repository. each release
+lists the sha-256 fingerprint of the exe so you can check yours is genuine.
+
+configs in the configs folder belong to the people who made them and can be shared freely.
+
+the inter font in assets/fonts is by the inter project authors under the sil open font license
+(see assets/fonts/Inter-LICENSE.txt). this license doesnt change that.
+
+the software is provided "as is", without warranty of any kind, express or implied, including
+merchantability, fitness for a particular purpose and noninfringement. in no event shall the
+authors be liable for any claim, damages or other liability arising from the software or its use.
