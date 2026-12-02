@@ -18,7 +18,7 @@ You can also build it yourself, see [Build](#build).
 ## Set up your presence
 
 1. Open the [Discord Developer Portal](https://discord.com/developers/applications) and click **New Application**. The name you give it is what your profile shows after "Playing".
-2. Copy its **Application ID** and paste it into Lanx RPC.
+2. Copy its **Application ID** and paste it into Lanx RPC. Streaming? Click the eye next to it to blur it on screen.
 3. Fill in the text, images and buttons, then press **Update presence**.
 
 For images you can paste any `https://` image link, or upload images under **Rich Presence → Art Assets** in the Developer Portal and type the asset's name.
@@ -31,7 +31,7 @@ The **Configs** tab keeps all your presences. You can:
 
 - **New**: save what's on the Presence tab as a new config.
 - **Use this config**: load a config into the editor. If you're live, your profile updates right away.
-- **Copy code**: copy a share code that starts with `LANX:`. Paste it in Discord, a GitHub issue, anywhere.
+- **Copy code**: copy a share code that starts with `LANX:`. Paste it in Discord, a GitHub issue, anywhere. It never contains your Application ID.
 - **Export file**: save a `.lanx.json` file.
 - **Import**: paste a share code or a link (GitHub file, raw link or gist), or choose a file.
 
@@ -46,7 +46,6 @@ The format is plain JSON:
   "lanx": 1,
   "name": "Late night coding",
   "presence": {
-    "applicationId": "123456789012345678",
     "type": "playing",
     "details": "Working on something cool",
     "state": "Do not disturb",
@@ -60,7 +59,7 @@ The format is plain JSON:
 }
 ```
 
-`type` is `playing`, `listening`, `watching` or `competing`. A config uses the Application ID of whoever made it, so its app name and art assets come from their Discord app. To use your own app's name, put your ID in after importing.
+`type` is `playing`, `listening`, `watching` or `competing`. Shared configs never include an Application ID: when you import one, Lanx fills in your own, so it shows under your app's name. `https://` image links work for everyone; art asset names only work if your app has assets with the same names.
 
 ## Security
 

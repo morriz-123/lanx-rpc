@@ -125,6 +125,7 @@ namespace Lanx
     {
         public string Active = "";
         public bool CloseToTray = true, Animate = true, Live = true;
+        public bool HideId;
         public string Client = "auto";
     }
 
@@ -144,6 +145,7 @@ namespace Lanx
                 s.Active = Json.Str(d, "active"); s.CloseToTray = Json.Bool(d, "closeToTray", true);
                 s.Animate = Json.Bool(d, "animate", true); s.Live = Json.Bool(d, "live", true);
                 s.Client = Json.Str(d, "client"); if (s.Client == "") s.Client = "auto";
+                s.HideId = Json.Bool(d, "hideId", false);
             }
             catch { }
             return s;
@@ -155,7 +157,7 @@ namespace Lanx
             {
                 Directory.CreateDirectory(Dir);
                 Dictionary<string, object> d = new Dictionary<string, object>();
-                d["active"] = s.Active; d["closeToTray"] = s.CloseToTray; d["animate"] = s.Animate; d["live"] = s.Live; d["client"] = s.Client;
+                d["active"] = s.Active; d["closeToTray"] = s.CloseToTray; d["animate"] = s.Animate; d["live"] = s.Live; d["client"] = s.Client; d["hideId"] = s.HideId;
                 System.IO.File.WriteAllText(settingsFile, Json.Pretty(d), new UTF8Encoding(false));
             }
             catch { }
@@ -212,9 +214,17 @@ namespace Lanx
             return n;
         }
 
-        public static string ShareCode(Preset p)
+        public static Dictionary<string, object> ShareDict(Preset p)
         {
             Dictionary<string, object> d = p.ToDict(); d.Remove("created");
+            IDictionary<string, object> pr = d["presence"] as IDictionary<string, object>;
+            if (pr != null) pr.Remove("applicationId");
+            return d;
+        }
+
+        public static string ShareCode(Preset p)
+        {
+            Dictionary<string, object> d = ShareDict(p);
             byte[] raw = Encoding.UTF8.GetBytes(Json.Write(d));
             using (MemoryStream ms = new MemoryStream())
             {

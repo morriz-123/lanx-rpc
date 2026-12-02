@@ -9,4 +9,4 @@ Configs people have shared. To use one, open the file on GitHub, copy the link, 
 
 Keep it friendly. Button links must be real `https://` sites.
 
-A config uses the Application ID of whoever made it, so the "Playing ..." name and art assets come from that Discord app. People can swap in their own ID after importing.
+Exported configs never include your Application ID. Whoever imports one gets their own ID filled in, so it shows under their app's name. Use `https://` image links so the images work for everyone.

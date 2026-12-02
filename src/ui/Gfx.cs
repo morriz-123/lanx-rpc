@@ -53,7 +53,7 @@ namespace Lanx
         static PrivateFontCollection pfc = new PrivateFontCollection();
         static List<IntPtr> pinned = new List<IntPtr>();
         public static bool HasInter;
-        public static Font Ui, Sm, Xs, Semi, Title, Btn, BtnSm, Nav, NavOn, H1, H2, Caps, Ver, Brand, Icon, IconSm, IconLg, Mono;
+        public static Font Ui, Sm, Xs, Semi, Title, Btn, BtnSm, Nav, NavOn, H1, H2, Caps, Ver, Brand, Icon, IconSm, IconXs, IconLg, Mono;
         public static FontFamily BrandFamily;
         public static Font DName, DUser, DHead, DDet, DText, DBtn, DTip;
 
@@ -79,8 +79,8 @@ namespace Lanx
             H1 = UI("bold", 24f); H2 = UI("bold", 17f); Caps = UI("semibold", 12f); Ver = UI("semibold", 12.5f);
             Brand = UI("bold", 22f);
             BrandFamily = HasInter ? Family("Inter") : new FontFamily("Segoe UI");
-            Icon = new Font("Segoe Fluent Icons", 10.5f); IconSm = new Font("Segoe Fluent Icons", 9.5f); IconLg = new Font("Segoe Fluent Icons", 14f);
-            if (Icon.Name != "Segoe Fluent Icons") { Icon = new Font("Segoe MDL2 Assets", 10.5f); IconSm = new Font("Segoe MDL2 Assets", 9.5f); IconLg = new Font("Segoe MDL2 Assets", 14f); }
+            Icon = new Font("Segoe Fluent Icons", 10.5f); IconSm = new Font("Segoe Fluent Icons", 9.5f); IconXs = new Font("Segoe Fluent Icons", 7.5f); IconLg = new Font("Segoe Fluent Icons", 14f);
+            if (Icon.Name != "Segoe Fluent Icons") { Icon = new Font("Segoe MDL2 Assets", 10.5f); IconSm = new Font("Segoe MDL2 Assets", 9.5f); IconXs = new Font("Segoe MDL2 Assets", 7.5f); IconLg = new Font("Segoe MDL2 Assets", 14f); }
             Mono = new Font("Consolas", 9f);
             DName = new Font("Segoe UI", 15f, FontStyle.Bold); DUser = new Font("Segoe UI", 10.5f);
             DHead = new Font("Segoe UI Semibold", 9.75f); DDet = new Font("Segoe UI Semibold", 10.5f);

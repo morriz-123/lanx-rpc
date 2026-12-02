@@ -7,14 +7,14 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("Lanx RPC")]
 [assembly: AssemblyProduct("Lanx RPC")]
 [assembly: AssemblyDescription("Lanx RPC - custom Discord Rich Presence")]
-[assembly: AssemblyVersion("1.3.0.0")]
-[assembly: AssemblyFileVersion("1.3.0.0")]
+[assembly: AssemblyVersion("1.3.1.0")]
+[assembly: AssemblyFileVersion("1.3.1.0")]
 
 namespace Lanx
 {
     static class Program
     {
-        public const string Version = "v1.3.0";
+        public const string Version = "v1.3.1";
         static Mutex mutex;
 
         [STAThread]

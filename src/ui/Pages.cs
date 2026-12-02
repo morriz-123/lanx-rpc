@@ -390,6 +390,10 @@ namespace Lanx
                 G.Fill(app.X + 66, app.Y + 52, 18, 18, 9, Theme.A((int)(16 + 30 * lh), Color.White));
                 G.Text("?", Fonts.Xs, Theme.Mix(Theme.Muted, Theme.WhiteHi, lh), app.X + 66, app.Y + 52, 18, 18, Align.C);
                 Hit(new RectangleF(app.X + 64, app.Y + 50, 22, 22), "link:portal", () => OpenUrl("https://discord.com/developers/applications"), "get ur id in the discord developer portal");
+                float eh = anim.Get("h:eye", Hot("eye")), ep = anim.Get("p:eye", pressId == "eye", 26);
+                G.Fill(app.X + 88 + ep, app.Y + 52 + ep, 18 - 2 * ep, 18 - 2 * ep, 9, Theme.A((int)(16 + 30 * eh), Color.White));
+                G.Text(cfg.HideId ? "\uED1A" : "\uE890", Fonts.IconXs, Theme.Mix(Theme.Muted, Theme.WhiteHi, eh), app.X + 88, app.Y + 52, 18, 18, Align.C);
+                Hit(new RectangleF(app.X + 86, app.Y + 50, 22, 22), "eye", () => { cfg.HideId = !cfg.HideId; tfId.Blur = cfg.HideId; Store.SaveSettings(cfg); Toast(cfg.HideId ? "app id hidden" : "app id visible", Theme.Idle); overlayDirty = true; }, cfg.HideId ? "show app id" : "hide app id");
                 Field(tfId, app.X + 128, app.Y + 44, CW - 144);
                 Segmented(app.X + 16, app.Y + 92, app.Width - 32, Preset.TypeNames, draft.Type, "type", i => { draft.Type = i; overlayDirty = true; });
             });
@@ -597,6 +601,7 @@ namespace Lanx
 
             AppInfo info = web.App(sel.Id);
             string appName = sel.Id == "" ? "No Application ID" : info != null && !string.IsNullOrEmpty(info.Name) ? info.Name : sel.Id;
+            if (cfg.HideId && appName == sel.Id) appName = "hidden";
             string[][] rows = {
                 new[] { "App", appName },
                 new[] { "Activity", Preset.TypeVerbs[sel.Type].ToLowerInvariant() + (sel.Timer ? " · timer" : "") },
@@ -717,6 +722,10 @@ namespace Lanx
             y += 50;
         }
         static readonly string[][] Changes = {
+            new[] { "v1.3.1", "share safe",
+                "shared configs dont include ur app id anymore",
+                "imports use ur own app id automaticly",
+                "eye button to blur ur app id (for streams)" },
             new[] { "v1.3.0", "safe n sound",
                 "split into a backend n a frontend",
                 "every link n config gets checked first",
@@ -741,11 +750,6 @@ namespace Lanx
                 "cards are rounder + fade light to dark",
                 "live dot finaly lines up w its radar",
                 "removed the ctrl+1-5 shortcuts" },
-            new[] { "v1.2.0", "lynx style",
-                "new rounded nav, selected tab shines",
-                "glossy buttons and selecters",
-                "added this changelog tab",
-                "removed alot of useless text" },
         };
         float ChangeCardHeight(string[] c)
         {

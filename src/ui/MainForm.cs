@@ -158,6 +158,7 @@ namespace Lanx
         {
             bool brought = !snapshot && Store.ImportFromPackagedCopy();
             cfg = Store.LoadSettings();
+            tfId.Blur = cfg.HideId;
             if (brought && !StartupOn)
             {
                 try { using (Microsoft.Win32.RegistryKey k = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(RunKey)) k.SetValue("Lanx RPC", "\"" + ExePath + "\" -Minimized"); } catch { }
@@ -839,7 +840,7 @@ namespace Lanx
         void CopyShareCode(Preset p)
         {
             if (p == null) return;
-            try { Clipboard.SetText(Store.ShareCode(p)); Toast("Share code copied. Paste it anywhere: Discord, GitHub...", Theme.Good); }
+            try { Clipboard.SetText(Store.ShareCode(p)); Toast("share code copied. ur app id isnt in it", Theme.Good); }
             catch (Exception e) { Toast("Couldn't copy: " + e.Message, Theme.Bad); }
         }
 
@@ -854,9 +855,9 @@ namespace Lanx
                 if (d.ShowDialog(this) != DialogResult.OK) return;
                 try
                 {
-                    Dictionary<string, object> dict = p.ToDict(); dict.Remove("created");
+                    Dictionary<string, object> dict = Store.ShareDict(p);
                     File.WriteAllText(d.FileName, Json.Pretty(dict), new UTF8Encoding(false));
-                    Toast("Exported " + Path.GetFileName(d.FileName), Theme.Good);
+                    Toast("exported " + Path.GetFileName(d.FileName) + " (ur app id isnt in it)", Theme.Good);
                 }
                 catch (Exception e) { Toast("Couldn't export: " + e.Message, Theme.Bad); }
             }
@@ -918,6 +919,7 @@ namespace Lanx
             try { p = Store.Parse(text); }
             catch (Exception e) { importError = e.Message; Shake("field:import"); overlayDirty = true; return; }
             p.Name = Store.UniqueName(presets, p.Name, null);
+            if (p.Id == "") p.Id = draft.Id != "" ? draft.Id : active != null ? active.Id : "";
             try { Store.Save(p); } catch (Exception e) { importError = "Couldn't save: " + e.Message; overlayDirty = true; return; }
             presets.Add(p);
             importMode = false; tfImport.Text = ""; importError = null;

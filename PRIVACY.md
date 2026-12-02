@@ -23,7 +23,7 @@ these services have their own privacy policies, like [discord's privacy policy](
 
 ## what other people can see
 
-the presence you set (text, images, buttons, timer) is shown on your discord profile to whoever can see your activity, based on your discord privacy settings. configs you share contain exactly what you put in them, including your application id.
+the presence you set (text, images, buttons, timer) is shown on your discord profile to whoever can see your activity, based on your discord privacy settings. configs you share (codes and files) contain your presence text, images, buttons and timer, but never your application id.
 
 ## kids
 

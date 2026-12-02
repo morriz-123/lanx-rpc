@@ -26,6 +26,50 @@ namespace Lanx
 
         public TextField(string key, string hint, int max) { Key = key; Hint = hint; Max = max; Font = Fonts.Ui; }
 
+        public bool Blur;
+        Bitmap blurBmp; string blurKey; float blurW, blurH;
+
+        void DrawBlurred(float x, float y, float lh)
+        {
+            float sc;
+            using (System.Drawing.Drawing2D.Matrix m = G.g.Transform) sc = m.Elements[0];
+            string key = text + "\u0001" + sc;
+            if (blurKey != key)
+            {
+                blurW = G.Width(text, Font) + 16; blurH = lh + 10;
+                int bw = Math.Max(2, (int)Math.Ceiling(blurW * sc)), bh = Math.Max(2, (int)Math.Ceiling(blurH * sc));
+                using (Bitmap full = new Bitmap(bw, bh, System.Drawing.Imaging.PixelFormat.Format32bppPArgb))
+                {
+                    using (Graphics g = Graphics.FromImage(full))
+                    using (SolidBrush b = new SolidBrush(Theme.Text))
+                    {
+                        g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias;
+                        g.ScaleTransform(sc, sc);
+                        g.DrawString(text, Font, b, 8, 5, G.Typo);
+                    }
+                    int sw = Math.Max(1, bw / 5), sh = Math.Max(1, bh / 5);
+                    using (Bitmap small = new Bitmap(sw, sh, System.Drawing.Imaging.PixelFormat.Format32bppPArgb))
+                    {
+                        using (Graphics g = Graphics.FromImage(small))
+                        {
+                            g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBilinear;
+                            g.DrawImage(full, new Rectangle(0, 0, sw, sh));
+                        }
+                        if (blurBmp != null) blurBmp.Dispose();
+                        blurBmp = new Bitmap(bw, bh, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
+                        using (Graphics g = Graphics.FromImage(blurBmp))
+                        {
+                            g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBilinear;
+                            g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.Half;
+                            g.DrawImage(small, new Rectangle(0, 0, bw, bh));
+                        }
+                    }
+                }
+                blurKey = key;
+            }
+            G.Image(blurBmp, new RectangleF(x - 8, y - 5, blurW, blurH));
+        }
+
         public string Text
         {
             get { return text; }
@@ -168,7 +212,8 @@ namespace Lanx
                     float a = Prefix(SelMin), b = Prefix(SelMax);
                     G.Fill(tx + a, ty - 1, b - a, lh + 2, 2, Theme.A(70, Color.White));
                 }
-                G.TextAt(text, Font, Theme.Text, tx, ty);
+                if (Blur) DrawBlurred(tx, ty, lh);
+                else G.TextAt(text, Font, Theme.Text, tx, ty);
             }
             G.g.Restore(st);
 
